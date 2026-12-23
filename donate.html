@@ -238,6 +238,18 @@
       display: none;
     }
 
+    /* Header buttons: phones use the copies inside the menu */
+    .header__actions {
+      display: none;
+    }
+    @media (min-width: 768px) {
+      .header__actions {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+      }
+    }
+
     @media (max-width: 600px) {
       .amount-grid {
         grid-template-columns: repeat(2, 1fr);
