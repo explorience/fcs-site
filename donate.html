@@ -307,28 +307,28 @@
     <section class="section" style="max-width: 700px; margin: 0 auto; padding: 0 var(--space-md) var(--space-3xl);">
       <!-- Frequency Toggle -->
       <div class="frequency-toggle">
-        <button class="frequency-btn active" data-frequency="one-time">One-Time</button>
-        <button class="frequency-btn" data-frequency="monthly">Monthly</button>
+        <button class="frequency-btn active" aria-pressed="true" data-frequency="one-time">One-Time</button>
+        <button class="frequency-btn" aria-pressed="false" data-frequency="monthly">Monthly</button>
       </div>
 
       <!-- Amount Grid -->
       <div class="amount-grid">
-        <button class="amount-btn" data-amount="10">$10<span class="label" data-monthly="feeds a family">feeds a family</span></button>
-        <button class="amount-btn" data-amount="25">$25<span class="label" data-monthly="prints picket signs">prints signs</span></button>
-        <button class="amount-btn active" data-amount="50">$50<span class="label" data-monthly="funds an event">funds an event</span></button>
-        <button class="amount-btn" data-amount="100">$100<span class="label" data-monthly="sustains operations">sustains operations</span></button>
-        <button class="amount-btn" data-amount="250">$250<span class="label" data-monthly="powerful solidarity">powerful solidarity</span></button>
-        <button class="amount-btn" data-amount="500">$500<span class="label" data-monthly="major impact">major impact</span></button>
+        <button class="amount-btn" aria-pressed="false" data-amount="10">$10<span class="label" data-monthly="feeds a family">feeds a family</span></button>
+        <button class="amount-btn" aria-pressed="false" data-amount="25">$25<span class="label" data-monthly="prints picket signs">prints signs</span></button>
+        <button class="amount-btn active" aria-pressed="true" data-amount="50">$50<span class="label" data-monthly="funds an event">funds an event</span></button>
+        <button class="amount-btn" aria-pressed="false" data-amount="100">$100<span class="label" data-monthly="sustains operations">sustains operations</span></button>
+        <button class="amount-btn" aria-pressed="false" data-amount="250">$250<span class="label" data-monthly="powerful solidarity">powerful solidarity</span></button>
+        <button class="amount-btn" aria-pressed="false" data-amount="500">$500<span class="label" data-monthly="major impact">major impact</span></button>
       </div>
 
       <!-- Custom Amount -->
       <div class="custom-amount">
-        <label>Or enter a custom amount</label>
+        <label for="custom-amount">Or enter a custom amount</label>
         <div class="custom-amount-input">
           <span>CAD $</span>
           <input type="number" id="custom-amount" min="1" step="1" placeholder="0">
         </div>
-        <p class="error-msg" id="error-msg"></p>
+        <p class="error-msg" id="error-msg" role="alert"></p>
       </div>
 
       <!-- Submit -->
@@ -424,10 +424,16 @@
       });
     }
 
+    function setActive(buttons, active) {
+      buttons.forEach(b => {
+        b.classList.toggle('active', b === active);
+        b.setAttribute('aria-pressed', b === active);
+      });
+    }
+
     freqBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        freqBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+        setActive(freqBtns, btn);
         frequency = btn.dataset.frequency;
         updateButton();
       });
@@ -435,8 +441,7 @@
 
     amountBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        amountBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+        setActive(amountBtns, btn);
         selectedAmount = parseInt(btn.dataset.amount);
         customInput.value = '';
         errorMsg.style.display = 'none';
@@ -447,7 +452,7 @@
     customInput.addEventListener('input', () => {
       const val = parseInt(customInput.value);
       if (val > 0) {
-        amountBtns.forEach(b => b.classList.remove('active'));
+        setActive(amountBtns, null);
         selectedAmount = val;
         updateButton();
       }
