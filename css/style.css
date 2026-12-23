@@ -304,6 +304,8 @@ section {
   background-color: var(--bg);
   padding: var(--space-lg);
   z-index: 99;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .mobile-nav.is-open {
